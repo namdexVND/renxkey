@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=aa992aa3-9b6b-43f6-850b-3a82f2ea9274
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RENX Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:        #070707;
+  --panel:     #0f0f0f;
+  --card:      #131313;
+  --line:      #272521;
+  --gold:      #f2b53f;
+  --gold-hi:   #ffd983;
+  --gold-lo:   #b9801a;
+  --gold-bg:   rgba(242,181,63,.09);
+  --gold-ln:   rgba(242,181,63,.38);
+  --ink:       #1a1204;
+  --text:      #f1eee8;
+  --muted:     #8d8980;
+  --danger:    #f87171;
+  --display:   'Unbounded','Be Vietnam Pro',sans-serif;
+  --body:      'Be Vietnam Pro',system-ui,sans-serif;
+  --mono:      'JetBrains Mono',ui-monospace,monospace;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  min-height:100vh;
+  overflow-x:hidden;
+  line-height:1.55;
+}
+button,input,textarea{ font-family:inherit; }
+:focus-visible{ outline:2px solid var(--gold-hi); outline-offset:2px; }
+.wrap{ max-width:1100px; margin:0 auto; padding:0 24px; }
+
+/* ── TOP BAR ── */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(7,7,7,.78);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:54px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--display);
+  font-weight:800;
+  font-size:.86rem;
+  letter-spacing:.5px;
+}
+.brand i{
+  width:9px; height:9px;
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 12px var(--gold);
+}
+.topbar small{ color:var(--muted); font-size:.8rem; }
+
+/* ── HERO ── */
+.hero{
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid var(--line);
+}
+.hero-bg{ position:absolute; inset:0; background:var(--panel); }
+#banner{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  filter:brightness(.42) saturate(.85);
+}
+.hero-bg::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(60% 80% at 15% 100%, rgba(242,181,63,.16), transparent 70%),
+    linear-gradient(180deg, rgba(7,7,7,.2) 0%, var(--bg) 100%);
+}
+.hero .wrap{
+  position:relative;
+  padding-top:72px;
+  padding-bottom:44px;
+}
+.hero-id{ display:flex; align-items:center; gap:22px; }
+#logo{
+  width:104px;
+  height:104px;
+  border-radius:28px;
+  object-fit:cover;
+  display:block;
+  flex-shrink:0;
+  background:var(--card);
+  border:1px solid var(--gold-ln);
+  box-shadow:0 0 0 6px rgba(242,181,63,.07), 0 20px 50px rgba(0,0,0,.6);
+}
+.site-title{
+  font-family:var(--display);
+  font-size:clamp(2rem,6vw,3.7rem);
+  font-weight:800;
+  line-height:1;
+  letter-spacing:-1px;
+  background:linear-gradient(180deg,#fff2cf 0%, var(--gold) 70%, var(--gold-lo) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.site-sub{
+  font-size:1rem;
+  color:var(--muted);
+  margin-top:12px;
+}
+.hero-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-top:34px;
+}
+
+/* ── SOCIAL LINKS ── */
+.links{ display:flex; gap:10px; flex-wrap:wrap; }
+.links a{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:10px 18px;
+  border-radius:999px;
+  color:var(--text);
+  text-decoration:none;
+  font-size:.88rem;
+  font-weight:500;
+  border:1px solid var(--line);
+  background:rgba(19,19,19,.75);
+  transition:border-color .2s, background .2s, color .2s;
+}
+.links a svg{ color:var(--gold); }
+.links a:hover{
+  border-color:var(--gold);
+  background:var(--gold-bg);
+  color:var(--gold-hi);
+}
+.stat{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  padding:10px 18px;
+  border:1px solid var(--gold-ln);
+  background:var(--gold-bg);
+  border-radius:999px;
+}
+.stat b{
+  font-family:var(--display);
+  font-size:1.15rem;
+  font-weight:800;
+  color:var(--gold-hi);
+}
+.stat span{ font-size:.85rem; color:var(--muted); }
+
+/* ── MAIN ── */
+.main{ padding:44px 0 130px; }
+
+.section-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+.section-head h2{
+  font-family:var(--display);
+  font-size:1.35rem;
+  font-weight:800;
+}
+.section-head p{ font-size:.85rem; color:var(--muted); }
+
+/* ── SCRIPT GRID ── */
+#scriptList{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+  gap:18px;
+}
+.script-card{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  min-width:0;
+  transition:border-color .25s, transform .25s, box-shadow .25s;
+}
+.script-card:hover{
+  border-color:var(--gold-ln);
+  transform:translateY(-3px);
+  box-shadow:0 18px 40px rgba(0,0,0,.5), 0 0 0 1px rgba(242,181,63,.08);
+}
+.script-info{ min-width:0; }
+.script-info h3{
+  font-size:1.05rem;
+  font-weight:600;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.script-badge{
+  display:inline-block;
+  margin-top:6px;
+  font-size:.74rem;
+  font-weight:500;
+  color:var(--gold-hi);
+  background:var(--gold-bg);
+  border:1px solid var(--gold-ln);
+  border-radius:999px;
+  padding:2px 10px;
+}
+.term{
+  background:#0a0a0a;
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+}
+.term-bar{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 12px;
+  border-bottom:1px solid var(--line);
+  font-family:var(--mono);
+  font-size:.7rem;
+  color:var(--muted);
+}
+.term-bar i{ width:8px; height:8px; border-radius:50%; background:#2c2a26; }
+.term-bar i:first-child{ background:var(--gold); }
+.term-bar span{ margin-left:6px; }
+.code-peek{
+  font-family:var(--mono);
+  font-size:.74rem;
+  line-height:1.65;
+  color:#b9b4a8;
+  padding:12px;
+  white-space:pre-wrap;
+  word-break:break-all;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.card-actions{ display:flex; gap:8px; }
+
+/* ── BUTTONS ── */
+.btn-copy{
+  flex:1;
+  background:linear-gradient(135deg,var(--gold-hi),var(--gold) 55%,var(--gold-lo));
+  border:none;
+  padding:11px 16px;
+  border-radius:12px;
+  color:var(--ink);
+  font-weight:700;
+  font-size:.88rem;
+  cursor:pointer;
+  transition:filter .2s, transform .15s;
+}
+.btn-copy:hover{ filter:brightness(1.08); }
+.btn-copy:active{ transform:scale(.97); }
+
+
+/* ── EMPTY STATE ── */
+.empty-state{
+  grid-column:1/-1;
+  text-align:center;
+  padding:64px 20px;
+  color:var(--muted);
+  border:1px dashed var(--line);
+  border-radius:20px;
+}
+.empty-state .icon{ font-size:2.2rem; margin-bottom:8px; color:var(--gold); }
+.empty-state p{ font-size:.92rem; }
+
+/* ── TOAST ── */
+#toast{
+  position:fixed;
+  bottom:90px;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--panel);
+  border:1px solid var(--gold-ln);
+  color:var(--text);
+  padding:10px 22px;
+  border-radius:40px;
+  font-size:.85rem;
+  font-weight:500;
+  opacity:0;
+  transition:opacity .25s, transform .25s;
+  z-index:2000;
+  pointer-events:none;
+}
+#toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:760px){
+  .wrap{ padding:0 16px; }
+  .hero .wrap{ padding-top:44px; padding-bottom:32px; }
+  .hero-id{ flex-direction:column; align-items:flex-start; gap:18px; }
+  #logo{ width:84px; height:84px; border-radius:22px; }
+  .topbar small{ display:none; }
+}
+@media(max-width:400px){
+  #scriptList{ grid-template-columns:1fr; }
+}
+@media(max-width:540px){
+}
+@media (prefers-reduced-motion:reduce){
+  *{ transition:none !important; animation:none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><i></i>RENX HUB</div>
+    <small>Roblox Script Collection</small>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img id="banner" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='400'%3E%3Crect width='1200' height='400' fill='%230f0f0f'/%3E%3C/svg%3E" alt="">
+  </div>
+  <div class="wrap">
+    <div class="hero-id">
+      <img id="logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Crect width='110' height='110' fill='%23131313'/%3E%3Ctext x='55' y='62' font-family='Arial' font-weight='700' font-size='22' fill='%23f2b53f' text-anchor='middle'%3ERENX%3C/text%3E%3C/svg%3E" alt="logo">
+      <div>
+        <h1 class="site-title">RENX HUB</h1>
+        <div class="site-sub">Kho script Roblox, copy và chạy ngay.</div>
+      </div>
+    </div>
+
+    <div class="hero-row">
+      <!-- SOCIAL LINKS -->
+      <div class="links">
+        <a id="yt" href="#" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.2 3 12 3 12 3s-4.2 0-6.8.2c-.6.1-1.9.1-3 1.3C1.3 5 1 7 1 7S.7 9.1.7 11.2v2c0 2.1.3 4.2.3 4.2s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.6 12 21.7 12 21.7s4.2 0 6.8-.3c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.1.3-4.2v-2C23.3 9.1 23 7 23 7zm-13.5 8.5v-7.3l8.1 3.7-8.1 3.6z"/></svg>
+          YouTube
+        </a>
+        <a id="tt" href="#" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 3c0 0-1.4-.1-2.5-1.1C16.1 1 15.9 0 15.9 0h-3.3v15.6c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5 1.1-2.5 2.5-2.5c.3 0 .5 0 .7.1V9.8c-.2 0-.5-.1-.7-.1C6.5 9.7 4 12.2 4 15.3s2.5 5.6 5.6 5.6 5.6-2.5 5.6-5.6V8.2c1.1.8 2.5 1.2 4 1.2V6.1c0 0-.9 0-2-.6-.7-.4-1.2-1.1-1.5-1.7C15.4 3.3 15.2 3 15.2 3h-3.3l3.7.7V3h4z"/></svg>
+          TikTok
+        </a>
+        <a id="dc" href="#" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 3.4C18.7 2.6 17 2.1 15.2 1.8c-.2.4-.4.8-.6 1.2-1.8-.3-3.7-.3-5.5 0-.2-.4-.4-.8-.6-1.2C6.7 2.1 5 2.6 3.4 3.4 .5 7.6-.3 11.7.1 15.7c1.8 1.4 3.7 2.2 5.5 2.7.4-.6.8-1.2 1.2-1.9-.7-.2-1.3-.5-1.9-.9l.5-.4c3.5 1.7 7.3 1.7 10.7 0l.5.4c-.6.4-1.3.7-1.9.9.4.7.7 1.3 1.2 1.9 1.8-.5 3.7-1.3 5.5-2.7.4-4.6-.7-8.7-2.1-12.3zM8 13.4c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1c1 0 1.9.9 1.9 2.1s-.8 2.1-1.9 2.1zm7.7 0c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1c1 0 1.9.9 1.9 2.1s-.9 2.1-1.9 2.1z"/></svg>
+          Discord
+        </a>
+      </div>
+      <div class="stat"><b id="scriptCount">0</b><span>script có sẵn</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="wrap main">
+
+  <div class="section-head">
+    <h2>Scripts</h2>
+    <p>Bấm Copy rồi dán vào executor</p>
+  </div>
+
+  <div id="scriptList"></div>
+
+
+</main>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- Firebase SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBnMlJe0q39CNZvttpNpLVnTlMXC6Z1ss8",
+  authDomain: "renxkey-38ec3.firebaseapp.com",
+  databaseURL: "https://renxkey-38ec3-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "renxkey-38ec3",
+  storageBucket: "renxkey-38ec3.firebasestorage.app",
+  messagingSenderId: "367677449175",
+  appId: "1:367677449175:web:73931b7237fdd65c71e192",
+  measurementId: "G-H54RJWVB12"
+};
+
+const app = initializeApp(firebaseConfig);
+const db  = getDatabase(app);
+
+let scripts = [];
+
+/* ── TOAST ── */
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+/* ── LINKS ── */
+function applyLinks(d){
+  document.getElementById("yt").href = d.youtube || "#";
+  document.getElementById("tt").href = d.tiktok  || "#";
+  document.getElementById("dc").href = d.discord || "#";
+}
+
+/* ── COPY ── */
+window.copyScript = function(id){
+  const s = scripts.find(x => x.id == id);
+  if(!s) return;
+  const text = s.code;
+  try {
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(() => showToast("✔ Đã copy script")).catch(() => fallbackCopy(text));
+    } else { fallbackCopy(text); }
+  } catch(e){ fallbackCopy(text); }
+}
+function fallbackCopy(text){
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;opacity:0";
+  document.body.appendChild(ta);
+  ta.focus(); ta.select();
+  try { document.execCommand("copy"); showToast("✔ Đã copy script"); }
+  catch(e){ showToast("✖ Không thể copy"); }
+  document.body.removeChild(ta);
+}
+
+/* ── RENDER ── */
+function esc(str){
+  return String(str == null ? "" : str)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function renderScripts(){
+  const el = document.getElementById("scriptList");
+  document.getElementById("scriptCount").textContent = scripts.length;
+  if(!scripts.length){
+    el.innerHTML = `<div class="empty-state"><div class="icon">⬡</div><p>Chưa có script nào.</p></div>`;
+    return;
+  }
+  el.innerHTML = scripts.map(s => `
+    <div class="script-card">
+      <div class="script-info">
+        <h3>${esc(s.title)}</h3>
+        <span class="script-badge">Lua Script</span>
+      </div>
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>script.lua</span></div>
+        <div class="code-peek">${esc(String(s.code || "").slice(0, 180))}</div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-copy" onclick="copyScript(${s.id})">Copy</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+/* ── REALTIME LISTENERS ── */
+const noop = () => {};
+onValue(ref(db,"scripts"), snap => {
+  scripts = Object.values(snap.val() || {});
+  renderScripts();
+}, noop);
+onValue(ref(db,"links"), snap => { applyLinks(snap.val() || {}); }, noop);
+onValue(ref(db,"media/logo"), snap => {
+  if(snap.val()) document.getElementById("logo").src = snap.val();
+}, noop);
+onValue(ref(db,"media/banner"), snap => {
+  if(snap.val()) document.getElementById("banner").src = snap.val();
+}, noop);
+
+</script>
+</body>
+</html>
