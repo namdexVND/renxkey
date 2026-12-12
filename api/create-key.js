@@ -7,13 +7,18 @@ const CLAIM_PAGE_URL = process.env.CLAIM_PAGE_URL || "https://namdexvnd.github.i
 
 const DEFAULT_DURATION_SEC = 8 * 3600; // Mặc định 8 giờ
 
-const DURATIONS_SEC = {
-  normal: DEFAULT_DURATION_SEC,
-  day: DEFAULT_DURATION_SEC,
-  week: DEFAULT_DURATION_SEC,
-  month: DEFAULT_DURATION_SEC,
-  vip: DEFAULT_DURATION_SEC
-};
+const MAX_HOURS = 24 * 365; // Giới hạn an toàn: 1 năm
+
+// Đọc thời hạn do admin đặt trên web (config/createKey). Không có → 8 giờ.
+async function getDurationSec() {
+  try {
+    const r = await fetch(buildDbUrl("config/createKey"));
+    const cfg = await r.json();
+    const h = Number(cfg && cfg.hours);
+    if (h > 0 && h <= MAX_HOURS) return Math.round(h * 3600);
+  } catch (e) {}
+  return DEFAULT_DURATION_SEC;
+}
 
 function makeKey(suffix = "") {
   const cleanSuffix = String(suffix || "")
@@ -77,8 +82,8 @@ export default async function handler(req, res) {
 
   try {
     const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
-    const type = "normal";
-    const durationSec = DURATIONS_SEC[body.type] ?? DEFAULT_DURATION_SEC;
+    const type = "custom"; // loại Customize, hiện trong Quản lý Key
+    const durationSec = await getDurationSec();
     const key = makeKey(body.suffix || "");
     const keyId = key.replace(/[^a-zA-Z0-9_]/g, "_");
     const nowSec = Math.floor(Date.now() / 1000);
@@ -90,7 +95,7 @@ export default async function handler(req, res) {
       return res.status(409).json({ ok: false, error: "Key đã tồn tại" });
     }
 
-    // 2. Tạo key rỗng chủ trên Firebase (mặc định 8h)
+    // 2. Tạo key rỗng chủ trên Firebase (hạn theo cấu hình Customize)
     const payload = {
       key,
       userId: "",
